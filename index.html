@@ -230,9 +230,14 @@
 
                         <div id="grabFields" class="hidden space-y-2 pt-2 border-t border-slate-200">
                             <textarea id="grabAddress" rows="2" oninput="checkReadyToSubmit()" placeholder="បញ្ចូលអាសយដ្ឋាន" class="w-full p-2.5 bg-white border border-slate-300 text-sm md:text-base font-bold text-slate-900 placeholder:font-semibold placeholder:text-slate-500 rounded-xl focus:bg-white focus:border-blue-600 focus:outline-none"></textarea>
-                            <button type="button" onclick="shareLocation()" id="gpsBtn" class="w-full py-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold rounded-xl text-xs md:text-sm transition">
-                                <i class="fa-solid fa-location-crosshairs"></i> <span id="gpsBtnText">Share Location</span>
-                            </button>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="shareLocation()" id="gpsBtn" class="flex-1 py-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold rounded-xl text-xs md:text-sm transition">
+                                    <i class="fa-solid fa-location-crosshairs"></i> <span id="gpsBtnText">Share Location</span>
+                                </button>
+                                <button type="button" onclick="clearLocation()" id="clearGpsBtn" class="hidden w-10 h-10 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold flex items-center justify-center transition flex-none" title="បិទផែនទី">
+                                    <i class="fa-solid fa-xmark text-base"></i>
+                                </button>
+                            </div>
                             <div id="mapPreviewBox" class="hidden space-y-1.5 pt-1">
                                 <iframe id="gpsMapFrame" src="" class="w-full h-44 rounded-xl border border-slate-200" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                                 <a id="gpsMapLink" href="#" target="_blank" class="block text-center text-xs md:text-sm text-blue-700 underline font-bold">បើកទីតាំងក្នុង Google Maps</a>
@@ -257,9 +262,17 @@
                             </button>
                         </div>
 
-                        <div id="qrDisplayBox" class="hidden p-3.5 bg-white rounded-xl text-center space-y-2 border border-slate-200">
+                        <div id="qrDisplayBox" class="hidden p-3.5 bg-white rounded-xl text-center space-y-2.5 border border-slate-200">
                             <p class="text-sm md:text-base font-bold text-slate-900" id="qrBankTitle">ស្កេនទូទាត់</p>
-                            <img id="qrCodeImage" src="" alt="QR Code" onerror="this.alt='រកមិនឃើញរូបភាព QR .jpg ក្នុង Folder';" class="w-44 h-44 mx-auto object-contain bg-slate-50 p-2 rounded-xl border border-slate-200 shadow-2xs">
+                            <img id="qrCodeImage" src="" alt="QR Code" onerror="this.alt='រកមិនឃើញរូបភាព QR .jpg ក្នុង Folder';" class="w-full max-w-xs h-auto max-h-60 mx-auto object-contain bg-slate-50 p-2 rounded-xl border border-slate-200 shadow-2xs">
+                            <div class="flex items-center justify-center gap-2 pt-1">
+                                <button type="button" onclick="saveCurrentQr()" class="px-3.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-800 text-xs md:text-sm font-bold transition flex items-center gap-1.5">
+                                    <i class="fa-solid fa-download"></i> <span>Save QR</span>
+                                </button>
+                                <button type="button" onclick="zoomCurrentQr()" class="px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs md:text-sm font-bold transition flex items-center gap-1.5">
+                                    <i class="fa-solid fa-magnifying-glass-plus"></i> <span>Zoom</span>
+                                </button>
+                            </div>
                         </div>
 
                         <div class="pt-2 border-t border-slate-200">
@@ -925,7 +938,7 @@
             document.getElementById('checkoutItemsList').innerHTML = checkoutItems.map((i, idx) => `
                 <div class="flex items-center justify-between gap-2 py-1.5 border-b border-slate-200 last:border-b-0">
                     <div class="flex-1 min-w-0">
-                        <div class="text-sm md:text-base font-bold text-slate-900 truncate">${i.name}</div>
+                        <div class="text-sm md:text-base font-bold text-slate-900 break-words leading-snug">${i.name}</div>
                         <div class="text-xs md:text-sm font-bold text-slate-700">$${i.price.toFixed(2)} / 1</div>
                     </div>
                     <div class="flex items-center gap-1.5 flex-none">
@@ -969,16 +982,28 @@
                     const lng = pos.coords.longitude;
                     gpsCoords = `https://maps.google.com/?q=${lat},${lng}`;
                     document.getElementById('gpsBtnText').textContent = "បានបង្ហាញទីតាំងរួចរាល់";
+                    document.getElementById('clearGpsBtn').classList.remove('hidden');
                     document.getElementById('gpsMapFrame').src = `https://maps.google.com/maps?q=${lat},${lng}&z=16&output=embed`;
                     document.getElementById('gpsMapLink').href = gpsCoords;
                     document.getElementById('mapPreviewBox').classList.remove('hidden');
                     checkReadyToSubmit();
                 },
                 () => {
-                    document.getElementById('gpsBtnText').textContent = "មិនអាចចាប់ទីតាំងបានទេ";
+                    document.getElementById('gpsBtnText').textContent = "Share Location";
+                    alert("មិនអាចចាប់ទីតាំងបានទេ!");
                 },
                 { enableHighAccuracy: true, timeout: 10000 }
             );
+        };
+
+        window.clearLocation = function() {
+            gpsCoords = '';
+            document.getElementById('gpsBtnText').textContent = 'Share Location';
+            document.getElementById('clearGpsBtn').classList.add('hidden');
+            document.getElementById('gpsMapFrame').src = '';
+            document.getElementById('gpsMapLink').href = '#';
+            document.getElementById('mapPreviewBox').classList.add('hidden');
+            checkReadyToSubmit();
         };
 
         window.selectPaymentBank = function(bank) {
@@ -990,6 +1015,26 @@
             document.getElementById('qrCodeImage').src = CONFIG.qrCodes[bank] || '';
             document.getElementById('qrDisplayBox').classList.remove('hidden');
             checkReadyToSubmit();
+        };
+
+        window.saveCurrentQr = function() {
+            const qrUrl = CONFIG.qrCodes[selectedBank] || document.getElementById('qrCodeImage').src;
+            if (!qrUrl) return;
+            const link = document.createElement('a');
+            link.href = qrUrl;
+            link.download = `${(selectedBank || 'qr').toLowerCase()}_qr.jpg`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        };
+
+        window.zoomCurrentQr = function() {
+            const qrUrl = CONFIG.qrCodes[selectedBank] || document.getElementById('qrCodeImage').src;
+            if (!qrUrl) return;
+            document.getElementById('lightboxTitle').textContent = `QR Code ទូទាត់ប្រាក់ (${selectedBank || 'QR'})`;
+            document.getElementById('lightboxPrice').textContent = 'ចុច Save ឬថតអេក្រង់ដើម្បីស្កេន';
+            document.getElementById('lightboxImg').src = qrUrl;
+            document.getElementById('imageLightboxModal').classList.remove('hidden');
         };
 
         window.handleReceiptUpload = function(e) {
@@ -1163,6 +1208,7 @@
             document.getElementById('provinceInput').value = '';
             document.getElementById('branchInput').value = '';
             document.getElementById('gpsBtnText').textContent = 'Share Location';
+            document.getElementById('clearGpsBtn').classList.add('hidden');
             document.getElementById('gpsMapFrame').src = '';
             document.getElementById('mapPreviewBox').classList.add('hidden');
             document.getElementById('qrDisplayBox').classList.add('hidden');
