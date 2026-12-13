@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>KP Store - ហាងលក់ទំនិញអនឡាញ</title>
+
+    <!-- App Name & Home Screen Icons (iPhone, Android & Browser) -->
+    <meta name="application-name" content="KP Store">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="KP Store">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#2563EB">
+
+    <link rel="icon" type="image/jpeg" href="logo.jpg">
+    <link rel="apple-touch-icon" href="logo.jpg">
+    <link rel="apple-touch-icon" sizes="180x180" href="logo.jpg">
+    <link id="dynamicManifest" rel="manifest" href="">
+    
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Kantumruy Pro"', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#2563EB',
+                        secondary: '#3B82F6'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html, body {
+            height: 100%;
+            overflow: hidden;
+            background-color: #FFFFFF;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .btn-press:active { transform: scale(0.97); }
+        .protected-img {
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+            pointer-events: none;
+        }
+        .modal-body-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .modal-body-scroll::-webkit-scrollbar-thumb {
+            background-color: rgba(37, 99, 235, 0.25);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="flex flex-col h-screen text-slate-800 antialiased bg-white" oncontextmenu="return false;">
+
+    <!-- Main Full-Width Clean Standard Wrapper -->
+    <div class="flex-1 flex flex-col min-h-0 w-full bg-white overflow-hidden">
+
+        <!-- 1. Header & Search & Categories (Fixed) -->
+        <header class="bg-blue-600 text-white border-b border-blue-700 z-30 flex-none shadow-xs">
+            <div class="max-w-7xl mx-auto px-3 md:px-6 pt-3 pb-2.5">
+                <div class="flex items-center justify-between gap-2 md:gap-4 mb-2.5">
+                    <button onclick="goHome()" class="flex items-center gap-3 flex-none text-left">
+                        <div class="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-white p-1 flex items-center justify-center overflow-hidden shadow-xs">
+                            <img src="logo.jpg" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" alt="KP Store Logo" class="w-full h-full object-contain protected-img" draggable="false">
+                            <span class="hidden w-full h-full items-center justify-center font-bold text-sm md:text-base text-blue-800">KP</span>
+                        </div>
+                        <div class="hidden sm:block">
+                            <span class="block font-bold text-lg md:text-xl text-white leading-tight">KP Store</span>
+                            <span class="block text-xs md:text-sm text-blue-100 font-medium">ទំនិញគុណភាព និងសេវាកម្មរហ័ស</span>
+                        </div>
+                    </button>
+
+                    <div class="relative flex-1 max-w-xl">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-blue-200 text-sm md:text-base"></i>
+                        <input type="text" id="searchInput" oninput="filterProducts()" placeholder="ស្វែងរកទំនិញ" 
+                            class="w-full bg-blue-700/60 placeholder-blue-100 placeholder:font-bold text-white text-sm md:text-base pl-9 md:pl-10 pr-4 py-2 md:py-2.5 rounded-xl focus:bg-white focus:text-slate-800 focus:placeholder-slate-400 focus:outline-none transition font-semibold">
+                    </div>
+
+                    <!-- Desktop Navigation (4 items styled consistently like Cart) -->
+                    <div class="hidden md:flex items-center gap-2 flex-none">
+                        <button onclick="goHome()" class="px-3.5 py-2 rounded-xl text-xs md:text-sm font-bold bg-white text-blue-800 hover:bg-blue-50 transition flex items-center gap-1.5 shadow-xs">
+                            <i class="fa-solid fa-house"></i>
+                            <span>ទំព័រដើម</span>
+                        </button>
+                        <a href="https://t.me/kpstore7" target="_blank" class="px-3.5 py-2 rounded-xl text-xs md:text-sm font-bold bg-white text-blue-800 hover:bg-blue-50 transition flex items-center gap-1.5 shadow-xs">
+                            <i class="fa-brands fa-telegram text-sky-600 text-sm md:text-base"></i>
+                            <span>តេលេក្រាម</span>
+                        </a>
+                        <button onclick="openCartAsCheckout()" class="relative px-3.5 py-2 rounded-xl text-xs md:text-sm font-bold bg-white text-blue-800 hover:bg-blue-50 transition flex items-center gap-1.5 shadow-xs">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span>កន្ត្រក</span>
+                            <span id="desktopCartBadge" class="hidden bg-rose-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+                        </button>
+                        <button onclick="openTodayOrdersModal()" class="relative px-3.5 py-2 rounded-xl text-xs md:text-sm font-bold bg-white text-blue-800 hover:bg-blue-50 transition flex items-center gap-1.5 shadow-xs">
+                            <i class="fa-solid fa-bag-shopping text-blue-700"></i>
+                            <span>ការទិញថ្ងៃនេះ</span>
+                            <span id="desktopTodayBadge" class="hidden bg-rose-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-2">
+                    <div id="categoryContainer" class="flex-1 flex items-center gap-1.5 md:gap-2 overflow-x-auto no-scrollbar pb-0.5">
+                        <button onclick="selectCategory('ALL')" data-cat="ALL" 
+                            class="cat-btn whitespace-nowrap px-3.5 md:px-4 py-1 md:py-1.5 rounded-full text-xs md:text-sm font-semibold bg-white text-blue-800 shadow-xs transition">
+                            ទាំងអស់
+                        </button>
+                    </div>
+
+                    <!-- Multi-select Image Collage Copy Bar -->
+                    <div id="selectionActionBar" class="hidden flex-none flex items-center gap-1.5 bg-blue-800/80 px-2.5 py-1 rounded-full">
+                        <button type="button" id="copyCollageBtn" onclick="copySelectedProductsCollage()" class="px-2.5 py-1 rounded-full bg-amber-300 hover:bg-amber-200 text-slate-900 text-[11px] md:text-xs font-bold transition flex items-center gap-1">
+                            <span id="copyCollageBtnText">Copy រូបភាព</span>
+                        </button>
+                        <button type="button" onclick="clearSelectedProducts()" class="w-5 h-5 rounded-full bg-white/15 hover:bg-white/25 text-white text-[10px] flex items-center justify-center" title="ដោះធីកទាំងអស់">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 2. Main Content (Scrollable, Clean White Background) -->
+        <main id="mainScrollArea" class="flex-1 overflow-y-auto bg-white">
+            <div class="max-w-7xl mx-auto px-3 md:px-6 py-4 md:py-6 pb-20 md:pb-8">
+                <div id="loadingState" class="text-center py-12 text-slate-400 text-xs md:text-sm">
+                    <i class="fa-solid fa-spinner fa-spin text-xl text-blue-600 mb-2"></i>
+                    <p>កំពុងទាញទិន្នន័យទំនិញ...</p>
+                </div>
+
+                <div id="productGrid" class="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-4"></div>
+
+                <div id="emptyState" class="hidden text-center py-16 text-slate-400 text-xs md:text-sm">
+                    <i class="fa-solid fa-box-open text-3xl mb-2 text-slate-300"></i>
+                    <p>មិនមានទំនិញក្នុងប្រភេទនេះទេ</p>
+                </div>
+            </div>
+        </main>
+
+    </div>
+
+    <!-- 3. Mobile Bottom Nav (Fixed Footer - Bold Text & White Icons) -->
+    <nav class="md:hidden bg-blue-600 text-white border-t border-blue-700 z-40 flex-none fixed bottom-0 left-0 right-0 h-14 shadow-lg">
+        <div class="grid grid-cols-4 h-full">
+            <button onclick="goHome()" class="flex flex-col items-center justify-center text-white font-bold gap-0.5">
+                <i class="fa-solid fa-house text-sm text-white"></i>
+                <span class="text-[10px] font-bold">ទំព័រដើម</span>
+            </button>
+            <a href="https://t.me/kpstore7" target="_blank" class="flex flex-col items-center justify-center text-white font-bold gap-0.5">
+                <i class="fa-brands fa-telegram text-sm text-white"></i>
+                <span class="text-[10px] font-bold">តេលេក្រាម</span>
+            </a>
+            <button onclick="openCartAsCheckout()" class="relative flex flex-col items-center justify-center text-white font-bold gap-0.5">
+                <i class="fa-solid fa-cart-shopping text-sm text-white"></i>
+                <span id="mobileCartBadge" class="hidden absolute top-1 right-3 bg-rose-600 text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                <span class="text-[10px] font-bold">កន្ត្រក</span>
+            </button>
+            <button onclick="openTodayOrdersModal()" class="relative flex flex-col items-center justify-center text-white font-bold gap-0.5">
+                <i class="fa-solid fa-bag-shopping text-sm text-white"></i>
+                <span id="mobileTodayBadge" class="hidden absolute top-1 right-2.5 bg-rose-600 text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                <span class="text-[10px] font-bold">ទិញថ្ងៃនេះ</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 4. Unified Checkout Modal (Larger, Bolder & Crisp Typography) -->
+    <div id="checkoutModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-end md:items-center justify-center p-2">
+        <div class="w-full max-w-xl bg-blue-600 p-1 rounded-t-2xl md:rounded-2xl shadow-xl flex flex-col overflow-hidden max-h-[92vh]">
+            <div class="bg-white flex flex-col flex-1 overflow-hidden">
+                
+                <!-- Modal Header (Fixed) -->
+                <div class="p-4 bg-blue-600 text-white flex-none flex items-center justify-between">
+                    <span class="text-base md:text-lg font-bold flex items-center gap-2"><i class="fa-solid fa-bag-shopping"></i> ការបញ្ជាទិញ</span>
+                    <button onclick="closeCheckoutModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-sm">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- Modal Body (Scrollable) -->
+                <div class="flex-1 overflow-y-auto modal-body-scroll p-4 space-y-3.5 bg-white text-sm md:text-base font-medium text-slate-800">
+                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                        <div class="text-base md:text-lg font-bold text-slate-900 mb-2">🛍️មុខទំនិញដែលបានជ្រើសរើស</div>
+                        <div id="checkoutItemsList" class="space-y-2 text-sm md:text-base font-semibold text-slate-800"></div>
+                    </div>
+
+                    <!-- 1. Customer Info -->
+                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2.5">
+                        <div class="text-base md:text-lg font-bold text-slate-900">១. ព័ត៌មានអតិថិជន <span class="text-rose-600">*</span></div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                            <input type="text" id="custName" oninput="checkReadyToSubmit()" placeholder="ឈ្មោះអតិថិជន" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 text-sm md:text-base font-bold text-slate-900 placeholder:font-semibold placeholder:text-slate-500 rounded-xl focus:bg-white focus:border-blue-600 focus:outline-none">
+                            <input type="tel" id="custPhone" oninput="checkReadyToSubmit()" placeholder="លេខទូរសព្ទ" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 text-sm md:text-base font-bold text-slate-900 placeholder:font-semibold placeholder:text-slate-500 rounded-xl focus:bg-white focus:border-blue-600 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <!-- 2. Shipping Selection -->
+                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2.5">
+                        <div class="text-base md:text-lg font-bold text-slate-900">២. ជ្រើសរើសសេវាដឹកជញ្ជូន <span class="text-rose-600">*</span></div>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button type="button" onclick="selectShipping('Grab', 1.0)" class="ship-btn border border-slate-300 bg-white rounded-xl p-2.5 text-center transition flex flex-col items-center gap-1" data-ship="Grab">
+                                <i class="fa-solid fa-motorcycle text-emerald-600 text-lg md:text-xl"></i>
+                                <span class="block text-sm md:text-base font-bold text-slate-900">Grab</span>
+                                <span class="text-xs md:text-sm font-bold text-slate-700">$1.00</span>
+                            </button>
+                            <button type="button" onclick="selectShipping('VET(វីរៈប៊ុនថាំ)', 1.0)" class="ship-btn border border-slate-300 bg-white rounded-xl p-2.5 text-center transition flex flex-col items-center gap-1" data-ship="VET(វីរៈប៊ុនថាំ)">
+                                <i class="fa-solid fa-bus text-orange-600 text-lg md:text-xl"></i>
+                                <span class="block text-xs md:text-sm font-bold text-slate-900 leading-tight">VET(វីរៈប៊ុនថាំ)</span>
+                                <span class="text-xs md:text-sm font-bold text-slate-700">$1.00</span>
+                            </button>
+                            <button type="button" onclick="selectShipping('J&T', 1.0)" class="ship-btn border border-slate-300 bg-white rounded-xl p-2.5 text-center transition flex flex-col items-center gap-1" data-ship="J&T">
+                                <i class="fa-solid fa-truck-fast text-rose-600 text-lg md:text-xl"></i>
+                                <span class="block text-sm md:text-base font-bold text-slate-900">J&T</span>
+                                <span class="text-xs md:text-sm font-bold text-slate-700">$1.00</span>
+                            </button>
+                        </div>
+
+                        <div id="grabFields" class="hidden space-y-2 pt-2 border-t border-slate-200">
+                            <textarea id="grabAddress" rows="2" oninput="checkReadyToSubmit()" placeholder="បញ្ចូលអាសយដ្ឋាន" class="w-full p-2.5 bg-white border border-slate-300 text-sm md:text-base font-bold text-slate-900 placeholder:font-semibold placeholder:text-slate-500 rounded-xl focus:bg-white focus:border-blue-600 focus:outline-none"></textarea>
+                            <button type="button" onclick="shareLocation()" id="gpsBtn" class="w-full py-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold rounded-xl text-xs md:text-sm transition">
+                                <i class="fa-solid fa-location-crosshairs"></i> <span id="gpsBtnText">Share Location</span>
+                            </button>
+                            <div id="mapPreviewBox" class="hidden space-y-1.5 pt-1">
+                                <iframe id="gpsMapFrame" src="" class="w-full h-44 rounded-xl border border-slate-200" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                                <a id="gpsMapLink" href="#" target="_blank" class="block text-center text-xs md:text-sm text-blue-700 underline font-bold">បើកទីតាំងក្នុង Google Maps</a>
+                            </div>
+                        </div>
+
+                        <div id="provinceFields" class="hidden space-y-2 pt-2 border-t border-slate-200">
+                            <input type="text" id="provinceInput" oninput="checkReadyToSubmit()" placeholder="បញ្ចូលខេត្ត/ក្រុង" class="w-full p-2.5 bg-white border border-slate-300 text-sm md:text-base font-bold text-slate-900 placeholder:font-semibold placeholder:text-slate-500 rounded-xl focus:bg-white focus:border-blue-600 focus:outline-none">
+                            <input type="text" id="branchInput" oninput="checkReadyToSubmit()" placeholder="បញ្ចូលឈ្មោះសាខា" class="w-full p-2.5 bg-white border border-slate-300 text-sm md:text-base font-bold text-slate-900 placeholder:font-semibold placeholder:text-slate-500 rounded-xl focus:bg-white focus:border-blue-600 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <!-- 3. Payment & Receipt -->
+                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2.5">
+                        <div class="text-base md:text-lg font-bold text-slate-900">៣. ការទូទាត់ប្រាក់ <span class="text-rose-600">*</span></div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="selectPaymentBank('ABA')" class="bank-btn border border-slate-300 bg-white rounded-xl p-2.5 text-center text-sm md:text-base font-bold text-cyan-900 transition flex items-center justify-center gap-1.5">
+                                <span class="w-5 h-5 bg-cyan-700 text-white rounded-full text-[10px] flex items-center justify-center font-bold">ABA</span> ABA
+                            </button>
+                            <button type="button" onclick="selectPaymentBank('ACLEDA')" class="bank-btn border border-slate-300 bg-white rounded-xl p-2.5 text-center text-sm md:text-base font-bold text-blue-950 transition flex items-center justify-center gap-1.5">
+                                <span class="w-5 h-5 bg-blue-900 text-white rounded-full text-[10px] flex items-center justify-center font-bold">A</span> ACLEDA
+                            </button>
+                        </div>
+
+                        <div id="qrDisplayBox" class="hidden p-3.5 bg-white rounded-xl text-center space-y-2 border border-slate-200">
+                            <p class="text-sm md:text-base font-bold text-slate-900" id="qrBankTitle">ស្កេនទូទាត់</p>
+                            <img id="qrCodeImage" src="" alt="QR Code" onerror="this.alt='រកមិនឃើញរូបភាព QR .jpg ក្នុង Folder';" class="w-44 h-44 mx-auto object-contain bg-slate-50 p-2 rounded-xl border border-slate-200 shadow-2xs">
+                        </div>
+
+                        <div class="pt-2 border-t border-slate-200">
+                            <label class="block text-base md:text-lg font-bold text-slate-900 mb-1.5">៤. ភ្ជាប់វិក្កយបត្របង់ប្រាក់ <span class="text-rose-600">*</span></label>
+                            <label for="receiptFileInput" class="flex flex-col items-center justify-center p-3.5 border-2 border-dashed border-blue-400 rounded-xl bg-white hover:bg-blue-50/50 cursor-pointer transition">
+                                <i class="fa-solid fa-cloud-arrow-up text-xl text-blue-600"></i>
+                                <span class="text-sm md:text-base text-slate-800 font-bold mt-1 text-center" id="receiptLabel">សូម upload រូបភាពវិក្កយបត្រ!</span>
+                            </label>
+                            <input type="file" id="receiptFileInput" accept="image/*" onchange="handleReceiptUpload(event)" class="hidden">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modal Footer (Fixed, Original Colors + Green Submit Button) -->
+                <div class="p-4 bg-white border-t border-slate-200 shadow-md flex-none">
+                    <div class="space-y-1 text-sm md:text-base font-bold text-slate-800 mb-3">
+                        <div class="flex justify-between">
+                            <span>ថ្លៃទំនិញ៖</span>
+                            <span id="checkoutSubtotal" class="font-bold text-slate-900">$0.00</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>ថ្លៃដឹកជញ្ជូន៖</span>
+                            <span id="checkoutShipping" class="font-bold text-slate-900">$0.00</span>
+                        </div>
+                        <div class="flex justify-between items-center text-base md:text-lg font-bold pt-1.5 border-t border-slate-200 text-slate-900">
+                            <span>សរុបត្រូវបង់៖</span>
+                            <span id="checkoutGrandTotal" class="text-lg md:text-xl font-bold text-blue-700">$0.00</span>
+                        </div>
+                    </div>
+
+                    <button type="button" id="submitOrderBtn" onclick="submitOrder()" disabled class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm md:text-base disabled:opacity-50 transition">
+                        បញ្ជាទិញ (វិក្កយបត្រនឹងផ្ញើទៅ Telegram)
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Today's Orders / Receipt Modal -->
+    <div id="todayOrdersModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-end md:items-center justify-center p-2 md:p-4">
+        <div class="w-full max-w-xl bg-blue-600 p-1 rounded-t-2xl md:rounded-2xl shadow-xl flex flex-col overflow-hidden max-h-[88vh]">
+            <div class="bg-white flex flex-col flex-1 overflow-hidden">
+                <div class="p-4 bg-blue-600 text-white flex-none flex items-center justify-between">
+                    <span class="text-sm md:text-base font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-bag-shopping text-white"></i> ការទិញថ្ងៃនេះរបស់អ្នក
+                    </span>
+                    <button onclick="closeTodayOrdersModal()" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-xs">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div id="todayOrdersBody" class="flex-1 overflow-y-auto modal-body-scroll p-4 space-y-3 bg-white text-xs md:text-sm"></div>
+                <div class="p-3.5 bg-white border-t border-slate-200 flex justify-end flex-none">
+                    <button type="button" onclick="closeTodayOrdersModal()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs md:text-sm transition">
+                        យល់ព្រម / បិទ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. Protected Image Lightbox -->
+    <div id="imageLightboxModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeImageLightbox()">
+        <div class="bg-white max-w-lg w-full rounded-2xl overflow-hidden shadow-2xl border-2 border-blue-600 relative" onclick="event.stopPropagation()">
+            <div class="p-3 bg-blue-600 text-white flex items-center justify-between">
+                <div class="min-w-0 pr-2">
+                    <div id="lightboxTitle" class="font-bold text-xs md:text-sm truncate">រូបភាពទំនិញ</div>
+                    <div id="lightboxPrice" class="text-amber-200 font-bold text-xs">$0.00</div>
+                </div>
+                <button type="button" onclick="closeImageLightbox()" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-xs flex-none">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="relative bg-slate-100 aspect-square w-full flex items-center justify-center overflow-hidden">
+                <img id="lightboxImg" src="" alt="" class="w-full h-full object-cover protected-img" draggable="false">
+                <div class="absolute inset-0 z-10" oncontextmenu="return false;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. Collage Preview Modal -->
+    <div id="collagePreviewModal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white max-w-md w-full rounded-2xl overflow-hidden shadow-2xl border border-blue-600">
+            <div class="p-3.5 bg-blue-600 text-white flex items-center justify-between">
+                <span class="font-bold text-xs md:text-sm flex items-center gap-1.5">
+                    <i class="fa-solid fa-images text-amber-300"></i> រូបភាពរួម (មានឈ្មោះ + តម្លៃ)
+                </span>
+                <button type="button" onclick="closeCollageModal()" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-xs">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-3.5 space-y-3 max-h-[75vh] overflow-y-auto bg-white">
+                <p class="text-xs text-slate-700 text-center font-medium">សូមចុចតេលេក្រាមខាងក្រោមនេះ​ ដើម្បីផ្ញើរូបភាព</p>
+                <img id="collagePreviewImg" src="" alt="Collage" class="w-full rounded-xl border border-slate-200 bg-slate-50 shadow-2xs">
+                <div class="flex items-center gap-2">
+                    <a id="openTelegramFromCollage" href="https://t.me/kpstore7" target="_blank" class="flex-1 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs text-center transition">
+                        <i class="fa-brands fa-telegram"></i> បើក Telegram ដើម្បី Paste
+                    </a>
+                    <button type="button" onclick="closeCollageModal()" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs transition">
+                        បិទ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Setup Web App Manifest dynamically using logo.jpg & KP Store name
+        (function setupManifest() {
+            const iconUrl = new URL("logo.jpg", window.location.href).href;
+            const manifest = {
+                name: "KP Store",
+                short_name: "KP Store",
+                start_url: "./",
+                display: "standalone",
+                background_color: "#2563EB",
+                theme_color: "#2563EB",
+                icons: [
+                    { src: iconUrl, sizes: "192x192", type: "image/jpeg" },
+                    { src: iconUrl, sizes: "512x512", type: "image/jpeg" }
+                ]
+            };
+            const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+            const manifestLink = document.getElementById("dynamicManifest");
+            if (manifestLink) {
+                manifestLink.href = URL.createObjectURL(blob);
+            }
+        })();
+    </script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, collection, query, orderBy, getDocs, addDoc, doc, runTransaction, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const CONFIG = {
+            firebaseConfig: {
+                apiKey: "AIzaSyAuon25h994Tw61sd90ly64iZrYD8gJ2PY",
+                authDomain: "kp-store-b7b6c.firebaseapp.com",
+                projectId: "kp-store-b7b6c",
+                storageBucket: "kp-store-b7b6c.firebasestorage.app",
+                messagingSenderId: "818857665330",
+                appId: "1:818857665330:web:17412418734d6a70436d2b",
+                measurementId: "G-BVZFRGKMG9"
+            },
+            googleScriptUrl: "https://script.google.com/macros/s/AKfycbx_S9ocMPcrYwraeDhhNs1iA0CciyWX7vyRgdg0i3fOmLK9Awh9cjHdcKhWWjUha0dutQ/exec",
+            qrCodes: {
+                ABA: "aba_qr.jpg",
+                ACLEDA: "ac_qr.jpg"
+            }
+        };
+
+        const app = initializeApp(CONFIG.firebaseConfig);
+        const db = getFirestore(app);
+
+        let allProducts = [];
+        let cart = [];
+        let selectedCategory = 'ALL';
+        let selectedProductIds = [];
+        let checkoutItems = [];
+        let selectedShipping = { method: '', fee: 0 };
+        let gpsCoords = '';
+        let selectedBank = '';
+        let receiptBase64 = '';
+        let isCartMode = false;
+        let copyBtnResetTimer = null;
+
+        function getTodayKey() {
+            const now = new Date();
+            const yyyy = now.getFullYear();
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const dd = String(now.getDate()).padStart(2, '0');
+            return `kp_today_orders_${yyyy}-${mm}-${dd}`;
+        }
+
+        function getTodayOrders() {
+            try {
+                const raw = localStorage.getItem(getTodayKey());
+                return raw ? JSON.parse(raw) : [];
+            } catch {
+                return [];
+            }
+        }
+
+        function saveTodayOrder(order) {
+            const orders = getTodayOrders();
+            const summaryOrder = {
+                orderId: order.orderId,
+                customerName: order.customerName,
+                customerPhone: order.customerPhone,
+                items: order.items.map(i => ({ name: i.name, price: i.price, qty: i.qty })),
+                shippingMethod: order.shippingMethod,
+                shippingFee: order.shippingFee,
+                deliveryAddress: order.deliveryAddress,
+                paymentBank: order.paymentBank,
+                subtotal: order.subtotal,
+                totalAmount: order.totalAmount,
+                orderedAt: new Date().toLocaleTimeString('km-KH', { hour: '2-digit', minute: '2-digit' })
+            };
+            orders.unshift(summaryOrder);
+            localStorage.setItem(getTodayKey(), JSON.stringify(orders));
+            updateTodayBadges();
+        }
+
+        function updateTodayBadges() {
+            const count = getTodayOrders().length;
+            const dBadge = document.getElementById('desktopTodayBadge');
+            const mBadge = document.getElementById('mobileTodayBadge');
+            if (count > 0) {
+                dBadge.textContent = count;
+                mBadge.textContent = count;
+                dBadge.classList.remove('hidden');
+                mBadge.classList.remove('hidden');
+            } else {
+                dBadge.classList.add('hidden');
+                mBadge.classList.add('hidden');
+            }
+        }
+
+        window.openTodayOrdersModal = function(highlightOrderId = '') {
+            const orders = getTodayOrders();
+            const body = document.getElementById('todayOrdersBody');
+
+            if (orders.length === 0) {
+                body.innerHTML = `
+                    <div class="text-center py-12 text-slate-400">
+                        <i class="fa-solid fa-bag-shopping text-3xl mb-2 text-slate-300"></i>
+                        <p class="font-semibold text-slate-600">មិនទាន់មានការបញ្ជាទិញថ្ងៃនេះទេ</p>
+                        <p class="text-xs mt-1">បន្ទាប់ពីអ្នកបញ្ជាទិញរួច វិក្កយបត្រថ្ងៃនេះនឹងបង្ហាញនៅទីនេះ។</p>
+                    </div>
+                `;
+            } else {
+                body.innerHTML = orders.map(ord => {
+                    const isNew = highlightOrderId && ord.orderId === highlightOrderId;
+                    const itemsHtml = (ord.items || []).map(it => `
+                        <div class="flex justify-between text-xs text-slate-600 py-0.5">
+                            <span>${it.name} <strong class="text-slate-800">x${it.qty}</strong></span>
+                            <span class="font-semibold">$${(Number(it.price || 0) * Number(it.qty || 0)).toFixed(2)}</span>
+                        </div>
+                    `).join('');
+
+                    return `
+                        <div class="bg-white p-3.5 rounded-xl border ${isNew ? 'border-emerald-500 ring-2 ring-emerald-200' : 'border-slate-200'} space-y-2 shadow-2xs">
+                            <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                                <div>
+                                    <span class="font-bold text-blue-800">#${ord.orderId}</span>
+                                    ${isNew ? '<span class="ml-1.5 px-2 py-0.5 text-[10px] font-bold bg-emerald-100 text-emerald-700 rounded-full">ទើបបញ្ជាទិញ</span>' : ''}
+                                </div>
+                                <span class="text-[11px] text-slate-400"><i class="fa-regular fa-clock"></i> ${ord.orderedAt || ''}</span>
+                            </div>
+                            <div class="text-xs text-slate-600 space-y-0.5">
+                                <div><span class="text-slate-400">អ្នកទិញ៖</span> <strong>${ord.customerName}</strong> (${ord.customerPhone})</div>
+                                <div><span class="text-slate-400">ដឹកជញ្ជូន៖</span> <strong>${ord.shippingMethod}</strong> — ${ord.deliveryAddress}</div>
+                                <div><span class="text-slate-400">ធនាគារ៖</span> <strong>${ord.paymentBank}</strong></div>
+                            </div>
+                            <div class="pt-1.5 border-t border-slate-100 space-y-1">
+                                ${itemsHtml}
+                            </div>
+                            <div class="pt-2 border-t border-slate-100 flex justify-between items-center font-bold text-xs md:text-sm">
+                                <span>សរុប (រួមថ្លៃដឹក $${Number(ord.shippingFee || 0).toFixed(2)})៖</span>
+                                <span class="text-blue-700 text-sm md:text-base">$${Number(ord.totalAmount || 0).toFixed(2)}</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            document.getElementById('todayOrdersModal').classList.remove('hidden');
+        };
+
+        window.closeTodayOrdersModal = function() {
+            document.getElementById('todayOrdersModal').classList.add('hidden');
+        };
+
+        // Protected Image Lightbox
+        window.openProductImageLightbox = function(productId) {
+            const p = allProducts.find(x => x.id === productId);
+            if (!p) return;
+            const imgUrl = p.image || 'https://placehold.co/600x600/f1f5f9/94a3b8?text=No+Image';
+            document.getElementById('lightboxTitle').textContent = p.name || 'គ្មានឈ្មោះ';
+            document.getElementById('lightboxPrice').textContent = `$${Number(p.price || 0).toFixed(2)}`;
+            document.getElementById('lightboxImg').src = imgUrl;
+            document.getElementById('imageLightboxModal').classList.remove('hidden');
+        };
+
+        window.closeImageLightbox = function() {
+            document.getElementById('imageLightboxModal').classList.add('hidden');
+            document.getElementById('lightboxImg').src = '';
+        };
+
+        function resetCopyCollageButton() {
+            if (copyBtnResetTimer) {
+                clearTimeout(copyBtnResetTimer);
+                copyBtnResetTimer = null;
+            }
+            const btnText = document.getElementById('copyCollageBtnText');
+            if (btnText) {
+                btnText.textContent = 'Copy រូបភាព';
+            }
+        }
+
+        // Multi-select Checkbox for Collage Copy
+        window.toggleSelectProduct = function(productId) {
+            const idx = selectedProductIds.indexOf(productId);
+            if (idx >= 0) {
+                selectedProductIds.splice(idx, 1);
+            } else {
+                selectedProductIds.push(productId);
+            }
+            resetCopyCollageButton();
+            updateSelectionBar();
+            renderProducts();
+        };
+
+        window.clearSelectedProducts = function() {
+            selectedProductIds = [];
+            resetCopyCollageButton();
+            updateSelectionBar();
+            renderProducts();
+        };
+
+        function updateSelectionBar() {
+            const bar = document.getElementById('selectionActionBar');
+            if (selectedProductIds.length > 0) {
+                bar.classList.remove('hidden');
+            } else {
+                bar.classList.add('hidden');
+            }
+        }
+
+        function loadImageForCanvas(src) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.crossOrigin = "anonymous";
+                img.onload = () => resolve(img);
+                img.onerror = () => {
+                    const fallback = new Image();
+                    fallback.crossOrigin = "anonymous";
+                    fallback.onload = () => resolve(fallback);
+                    fallback.onerror = () => resolve(null);
+                    fallback.src = "https://placehold.co/400x400/f1f5f9/94a3b8?text=No+Image";
+                };
+                img.src = src;
+            });
+        }
+
+        window.copySelectedProductsCollage = async function() {
+            const chosen = selectedProductIds
+                .map(id => allProducts.find(p => p.id === id))
+                .filter(Boolean);
+
+            if (chosen.length === 0) return;
+
+            const btn = document.getElementById('copyCollageBtn');
+            const btnText = document.getElementById('copyCollageBtnText');
+            btn.disabled = true;
+
+            try {
+                const cols = chosen.length === 1 ? 1 : 2;
+                const rows = Math.ceil(chosen.length / cols);
+                const cardW = 420;
+                const cardH = 510;
+                const gap = 20;
+                const pad = 24;
+
+                const canvas = document.createElement('canvas');
+                canvas.width = pad * 2 + cols * cardW + (cols - 1) * gap;
+                canvas.height = pad * 2 + rows * cardH + (rows - 1) * gap;
+
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                for (let i = 0; i < chosen.length; i++) {
+                    const item = chosen[i];
+                    const r = Math.floor(i / cols);
+                    const c = i % cols;
+                    const x = pad + c * (cardW + gap);
+                    const y = pad + r * (cardH + gap);
+
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.fillRect(x, y, cardW, cardH);
+
+                    ctx.strokeStyle = '#BFDBFE';
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(x, y, cardW, cardH);
+
+                    const imgSize = cardW - 36;
+                    const imgX = x + 18;
+                    const imgY = y + 18;
+                    const imgObj = await loadImageForCanvas(item.image || 'https://placehold.co/400x400/f1f5f9/94a3b8?text=No+Image');
+
+                    ctx.fillStyle = '#F8FAFC';
+                    ctx.fillRect(imgX, imgY, imgSize, imgSize);
+
+                    if (imgObj) {
+                        const scale = Math.min(imgSize / imgObj.width, imgSize / imgObj.height);
+                        const drawW = imgObj.width * scale;
+                        const drawH = imgObj.height * scale;
+                        const drawX = imgX + (imgSize - drawW) / 2;
+                        const drawY = imgY + (imgSize - drawH) / 2;
+                        ctx.drawImage(imgObj, drawX, drawY, drawW, drawH);
+                    }
+
+                    const textBoxX = x + 14;
+                    const textBoxY = imgY + imgSize + 14;
+                    const textBoxW = cardW - 28;
+                    const textBoxH = cardH - (imgSize + 32);
+
+                    ctx.fillStyle = '#F1F5F9';
+                    ctx.fillRect(textBoxX, textBoxY, textBoxW, textBoxH);
+
+                    ctx.strokeStyle = '#CBD5E1';
+                    ctx.lineWidth = 1.5;
+                    ctx.strokeRect(textBoxX, textBoxY, textBoxW, textBoxH);
+
+                    const nameY = textBoxY + 30;
+                    ctx.fillStyle = '#0F172A';
+                    ctx.font = 'bold 21px "Kantumruy Pro", sans-serif';
+                    const nameText = (item.name || 'គ្មានឈ្មោះ').slice(0, 28);
+                    ctx.fillText(nameText, textBoxX + 12, nameY);
+
+                    ctx.fillStyle = '#1E40AF';
+                    ctx.font = 'bold 23px "Kantumruy Pro", sans-serif';
+                    ctx.fillText(`$${Number(item.price || 0).toFixed(2)}`, textBoxX + 12, nameY + 34);
+                }
+
+                const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+                const dataUrl = canvas.toDataURL('image/png');
+
+                let copiedDirect = false;
+                if (blob && navigator.clipboard && typeof ClipboardItem !== 'undefined') {
+                    try {
+                        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+                        copiedDirect = true;
+                    } catch {
+                        copiedDirect = false;
+                    }
+                }
+
+                if (btnText) {
+                    btnText.textContent = 'បាន Copy រួច';
+                }
+                if (copyBtnResetTimer) {
+                    clearTimeout(copyBtnResetTimer);
+                }
+                copyBtnResetTimer = setTimeout(() => {
+                    if (btnText) {
+                        btnText.textContent = 'Copy រូបភាព';
+                    }
+                }, 2500);
+
+                if (!copiedDirect) {
+                    document.getElementById('collagePreviewImg').src = dataUrl;
+                    document.getElementById('collagePreviewModal').classList.remove('hidden');
+                }
+            } catch (err) {
+                console.error("Collage Error:", err);
+                if (btnText) {
+                    btnText.textContent = 'បាន Copy រួច';
+                }
+            } finally {
+                btn.disabled = false;
+            }
+        };
+
+        window.closeCollageModal = function() {
+            document.getElementById('collagePreviewModal').classList.add('hidden');
+        };
+
+        async function loadData() {
+            try {
+                const catQuery = query(collection(db, "categories"), orderBy("order", "asc"));
+                const catSnap = await getDocs(catQuery);
+                const catContainer = document.getElementById('categoryContainer');
+                catSnap.forEach((doc) => {
+                    const data = doc.data();
+                    if (data.name) {
+                        const btn = document.createElement('button');
+                        btn.className = "cat-btn whitespace-nowrap px-3.5 md:px-4 py-1 md:py-1.5 rounded-full text-xs md:text-sm font-semibold bg-white text-blue-800 shadow-xs transition";
+                        btn.dataset.cat = data.name;
+                        btn.textContent = data.name;
+                        btn.onclick = () => selectCategory(data.name);
+                        catContainer.appendChild(btn);
+                    }
+                });
+
+                const prodSnap = await getDocs(collection(db, "products"));
+                allProducts = [];
+                prodSnap.forEach((doc) => {
+                    allProducts.push({ id: doc.id, ...doc.data() });
+                });
+
+                document.getElementById('loadingState').classList.add('hidden');
+                renderProducts();
+            } catch (err) {
+                console.error("Firestore Error:", err);
+                document.getElementById('loadingState').innerHTML = `<p class="text-rose-500">មិនអាចទាញទិន្នន័យបានទេ!</p>`;
+            }
+        }
+
+        window.goHome = function() {
+            document.getElementById('searchInput').value = '';
+            selectCategory('ALL');
+            document.getElementById('mainScrollArea').scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.selectCategory = function(catName) {
+            selectedCategory = catName;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                const isActive = btn.dataset.cat === catName;
+                btn.className = `cat-btn whitespace-nowrap px-3.5 md:px-4 py-1 md:py-1.5 rounded-full text-xs md:text-sm font-semibold transition ${isActive ? 'bg-white text-blue-800 shadow-xs' : 'bg-blue-700/50 text-blue-100 hover:bg-blue-700'}`;
+            });
+            renderProducts();
+        };
+
+        window.filterProducts = function() {
+            renderProducts();
+        };
+
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+            const emptyState = document.getElementById('emptyState');
+            const keyword = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+
+            const filtered = allProducts.filter(p => {
+                const pCat = (p.categories || p.category || '').trim();
+                const matchCat = (selectedCategory === 'ALL') || (pCat === selectedCategory);
+                const matchSearch = !keyword || (p.name || '').toLowerCase().includes(keyword);
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(p => {
+                const imgUrl = p.image || 'https://placehold.co/400x400/f1f5f9/94a3b8?text=No+Image';
+                const stockNum = Number(p.stock);
+                const hasStock = p.stock !== undefined && !Number.isNaN(stockNum);
+                const stockText = hasStock ? `ស្តុក៖ ${stockNum}` : '';
+                const isOutOfStock = hasStock && stockNum <= 0;
+                const isChecked = selectedProductIds.includes(p.id);
+
+                return `
+                    <div class="bg-white rounded-xl border ${isChecked ? 'border-amber-500 ring-2 ring-amber-200' : 'border-slate-200'} p-2.5 flex flex-col justify-between hover:shadow-xs transition relative">
+                        <div>
+                            <div class="relative aspect-square bg-slate-100 rounded-lg overflow-hidden mb-2">
+                                <img src="${imgUrl}" onerror="this.src='https://placehold.co/400x400/f1f5f9/94a3b8?text=No+Image'" alt="${p.name || ''}" class="w-full h-full object-cover hover:scale-105 transition duration-300 protected-img" draggable="false">
+                                <div onclick="openProductImageLightbox('${p.id}')" class="absolute inset-0 cursor-zoom-in" title="ចុចដើម្បីមើលរូបភាពធំ"></div>
+                                <button type="button" onclick="event.stopPropagation(); toggleSelectProduct('${p.id}')" aria-label="ធីកជ្រើសរើសរូបភាព"
+                                    class="absolute top-2 right-2 z-10 w-6 h-6 rounded-lg border flex items-center justify-center text-xs font-bold shadow-xs transition ${isChecked ? 'bg-amber-400 border-amber-500 text-slate-900' : 'bg-white/90 border-slate-300 text-transparent hover:border-blue-600'}">
+                                    <i class="fa-solid fa-check"></i>
+                                </button>
+                            </div>
+                            <h3 class="font-semibold text-xs md:text-sm text-slate-700 line-clamp-1">${p.name || 'គ្មានឈ្មោះ'}</h3>
+                            <div class="flex items-center justify-between mt-1">
+                                <p class="font-bold text-xs md:text-sm text-blue-800">$${Number(p.price || 0).toFixed(2)}</p>
+                                <span class="text-xs md:text-sm font-semibold ${isOutOfStock ? 'text-rose-600' : 'text-blue-800'}">${isOutOfStock ? 'អស់ស្តុក' : stockText}</span>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-1.5 mt-2.5">
+                            <button onclick="buyProduct('${p.id}')" ${isOutOfStock ? 'disabled' : ''} class="${isOutOfStock ? 'bg-rose-600 cursor-not-allowed opacity-90' : 'btn-press bg-blue-800 hover:bg-blue-900'} py-1.5 md:py-2 text-white rounded-lg text-xs md:text-sm font-bold transition">ទិញ</button>
+                            <button onclick="addToCart('${p.id}')" ${isOutOfStock ? 'disabled' : ''} class="${isOutOfStock ? 'bg-rose-600 cursor-not-allowed opacity-90' : 'btn-press bg-blue-800 hover:bg-blue-900'} py-1.5 md:py-2 text-white rounded-lg text-xs md:text-sm font-bold transition">
+                                <i class="fa-solid fa-cart-plus"></i> កន្ត្រក
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.addToCart = function(id) {
+            const p = allProducts.find(x => x.id === id);
+            if (!p) return;
+            const stockNum = Number(p.stock);
+            const hasStock = p.stock !== undefined && !Number.isNaN(stockNum);
+            if (hasStock && stockNum <= 0) return alert("ទំនិញនេះអស់ពីស្តុកហើយ!");
+
+            const existing = cart.find(c => c.id === id);
+            if (existing) {
+                if (hasStock && existing.qty + 1 > stockNum) {
+                    return alert(`ស្តុកមានត្រឹមតែ ${stockNum} ប៉ុណ្ណោះ!`);
+                }
+                existing.qty += 1;
+            } else {
+                cart.push({ id: p.id, name: p.name, price: Number(p.price || 0), qty: 1, image: p.image || '' });
+            }
+            updateCartBadges();
+        };
+
+        function updateCartBadges() {
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const mobileBadge = document.getElementById('mobileCartBadge');
+            const desktopBadge = document.getElementById('desktopCartBadge');
+
+            if (totalQty > 0) {
+                mobileBadge.textContent = totalQty;
+                desktopBadge.textContent = totalQty;
+                mobileBadge.classList.remove('hidden');
+                desktopBadge.classList.remove('hidden');
+            } else {
+                mobileBadge.classList.add('hidden');
+                desktopBadge.classList.add('hidden');
+            }
+        }
+
+        window.openCartAsCheckout = function() {
+            if (cart.length === 0) return alert("កន្ត្រករបស់អ្នកនៅទទេ!");
+            isCartMode = true;
+            checkoutItems = cart.map(item => ({ ...item }));
+            showCheckoutModal();
+        };
+
+        window.buyProduct = function(id) {
+            const p = allProducts.find(x => x.id === id);
+            if (!p) return;
+            const stockNum = Number(p.stock);
+            if (p.stock !== undefined && !Number.isNaN(stockNum) && stockNum <= 0) {
+                return alert("ទំនិញនេះអស់ពីស្តុកហើយ!");
+            }
+            isCartMode = false;
+            checkoutItems = [{ id: p.id, name: p.name, price: Number(p.price || 0), qty: 1, image: p.image || '' }];
+            showCheckoutModal();
+        };
+
+        window.updateItemQty = function(index, delta) {
+            const item = checkoutItems[index];
+            if (!item) return;
+
+            if (delta > 0) {
+                const prod = allProducts.find(p => p.id === item.id);
+                const stockNum = Number(prod?.stock);
+                if (prod && prod.stock !== undefined && !Number.isNaN(stockNum) && item.qty + delta > stockNum) {
+                    return alert(`ស្តុកមានត្រឹមតែ ${stockNum} ប៉ុណ្ណោះ!`);
+                }
+            }
+
+            item.qty += delta;
+            if (item.qty <= 0) {
+                checkoutItems.splice(index, 1);
+            }
+
+            if (isCartMode) {
+                cart = checkoutItems.map(i => ({ ...i }));
+                updateCartBadges();
+            }
+
+            if (checkoutItems.length === 0) {
+                closeCheckoutModal();
+                return;
+            }
+
+            renderCheckoutItems();
+            updateCheckoutTotals();
+            checkReadyToSubmit();
+        };
+
+        function renderCheckoutItems() {
+            document.getElementById('checkoutItemsList').innerHTML = checkoutItems.map((i, idx) => `
+                <div class="flex items-center justify-between gap-2 py-1.5 border-b border-slate-200 last:border-b-0">
+                    <div class="flex-1 min-w-0">
+                        <div class="text-sm md:text-base font-bold text-slate-900 truncate">${i.name}</div>
+                        <div class="text-xs md:text-sm font-bold text-slate-700">$${i.price.toFixed(2)} / 1</div>
+                    </div>
+                    <div class="flex items-center gap-1.5 flex-none">
+                        <button type="button" onclick="updateItemQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-900 text-sm font-bold flex items-center justify-center transition">-</button>
+                        <span class="min-w-6 text-center text-sm md:text-base font-bold text-slate-900">${i.qty}</span>
+                        <button type="button" onclick="updateItemQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-900 text-sm font-bold flex items-center justify-center transition">+</button>
+                    </div>
+                    <span class="text-sm md:text-base font-bold text-slate-900 min-w-16 text-right">$${(i.price * i.qty).toFixed(2)}</span>
+                </div>
+            `).join('');
+        }
+
+        function showCheckoutModal() {
+            renderCheckoutItems();
+            updateCheckoutTotals();
+            checkReadyToSubmit();
+            document.getElementById('checkoutModal').classList.remove('hidden');
+        }
+
+        window.closeCheckoutModal = function() {
+            document.getElementById('checkoutModal').classList.add('hidden');
+        };
+
+        window.selectShipping = function(method, fee) {
+            selectedShipping = { method, fee };
+            document.querySelectorAll('.ship-btn').forEach(b => {
+                b.className = `ship-btn border rounded-xl p-2.5 text-center transition flex flex-col items-center gap-1 ${b.dataset.ship === method ? 'border-blue-600 bg-blue-50' : 'border-slate-300 bg-white'}`;
+            });
+            document.getElementById('grabFields').classList.toggle('hidden', method !== 'Grab');
+            document.getElementById('provinceFields').classList.toggle('hidden', method === 'Grab');
+            updateCheckoutTotals();
+            checkReadyToSubmit();
+        };
+
+        window.shareLocation = function() {
+            if (!navigator.geolocation) return alert("Browser របស់អ្នកមិនគាំទ្រ GPS ទេ");
+            document.getElementById('gpsBtnText').textContent = "កំពុងចាប់ទីតាំង";
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    const lat = pos.coords.latitude;
+                    const lng = pos.coords.longitude;
+                    gpsCoords = `https://maps.google.com/?q=${lat},${lng}`;
+                    document.getElementById('gpsBtnText').textContent = "បានបង្ហាញទីតាំងរួចរាល់";
+                    document.getElementById('gpsMapFrame').src = `https://maps.google.com/maps?q=${lat},${lng}&z=16&output=embed`;
+                    document.getElementById('gpsMapLink').href = gpsCoords;
+                    document.getElementById('mapPreviewBox').classList.remove('hidden');
+                    checkReadyToSubmit();
+                },
+                () => {
+                    document.getElementById('gpsBtnText').textContent = "មិនអាចចាប់ទីតាំងបានទេ";
+                },
+                { enableHighAccuracy: true, timeout: 10000 }
+            );
+        };
+
+        window.selectPaymentBank = function(bank) {
+            selectedBank = bank;
+            document.querySelectorAll('.bank-btn').forEach(b => {
+                b.className = `bank-btn border rounded-xl p-2.5 text-center text-sm md:text-base font-bold transition flex items-center justify-center gap-1.5 ${b.textContent.includes(bank) ? 'border-blue-600 bg-blue-50' : 'border-slate-300 bg-white'}`;
+            });
+            document.getElementById('qrBankTitle').textContent = 'ស្កេនទូទាត់ប្រាក់តាម ' + bank;
+            document.getElementById('qrCodeImage').src = CONFIG.qrCodes[bank] || '';
+            document.getElementById('qrDisplayBox').classList.remove('hidden');
+            checkReadyToSubmit();
+        };
+
+        window.handleReceiptUpload = function(e) {
+            const file = e.target.files[0];
+            if (!file) {
+                receiptBase64 = '';
+                document.getElementById('receiptLabel').textContent = 'សូម upload រូបភាពវិក្កយបត្រ!';
+                checkReadyToSubmit();
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                receiptBase64 = evt.target.result;
+                document.getElementById('receiptLabel').textContent = 'រួចរាល់៖ ' + file.name;
+                checkReadyToSubmit();
+            };
+            reader.readAsDataURL(file);
+        };
+
+        // ពិនិត្យលក្ខខណ្ឌទាំងអស់ក្នុងពេលជាក់ស្តែង (Real-time Validation)
+        window.checkReadyToSubmit = function() {
+            const btn = document.getElementById('submitOrderBtn');
+            if (!btn) return;
+
+            const name = (document.getElementById('custName')?.value || '').trim();
+            const phone = (document.getElementById('custPhone')?.value || '').trim();
+            const hasCustomer = Boolean(name && phone);
+
+            let hasShippingDetails = false;
+            if (selectedShipping.method === 'Grab') {
+                const grabAddr = (document.getElementById('grabAddress')?.value || '').trim();
+                hasShippingDetails = Boolean(grabAddr); // Share Location (gpsCoords) ជាជម្រើសស្រេច
+            } else if (selectedShipping.method) {
+                // VET ឬ J&T
+                const province = (document.getElementById('provinceInput')?.value || '').trim();
+                const branch = (document.getElementById('branchInput')?.value || '').trim();
+                hasShippingDetails = Boolean(province && branch);
+            }
+
+            const hasPaymentAndReceipt = Boolean(selectedBank && receiptBase64);
+            const hasItems = Array.isArray(checkoutItems) && checkoutItems.length > 0;
+
+            const isValid = hasCustomer && hasShippingDetails && hasPaymentAndReceipt && hasItems;
+            btn.disabled = !isValid;
+        };
+
+        function updateCheckoutTotals() {
+            const subtotal = checkoutItems.reduce((acc, i) => acc + (i.price * i.qty), 0);
+            const shipping = selectedShipping.fee;
+            
+            document.getElementById('checkoutSubtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('checkoutShipping').textContent = `$${shipping.toFixed(2)}`;
+            document.getElementById('checkoutGrandTotal').textContent = `$${(subtotal + shipping).toFixed(2)}`;
+        }
+
+        window.submitOrder = async function() {
+            checkReadyToSubmit();
+            if (document.getElementById('submitOrderBtn').disabled) return;
+
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            let deliveryAddress = '';
+            if (selectedShipping.method === 'Grab') {
+                const grabAddr = document.getElementById('grabAddress').value.trim();
+                deliveryAddress = `${grabAddr}${gpsCoords ? ` | ទីតាំង៖ ${gpsCoords}` : ''}`;
+            } else {
+                const province = document.getElementById('provinceInput').value.trim();
+                const branch = document.getElementById('branchInput').value.trim();
+                deliveryAddress = `${province} - សាខា៖ ${branch}`;
+            }
+
+            const btn = document.getElementById('submitOrderBtn');
+            btn.disabled = true;
+            btn.textContent = "កំពុងបញ្ជូនរបាយការណ៍";
+
+            const subtotal = checkoutItems.reduce((acc, i) => acc + (i.price * i.qty), 0);
+
+            const orderPayload = {
+                orderId: "KP-" + Date.now().toString().slice(-6),
+                customerName: name,
+                customerPhone: phone,
+                items: checkoutItems,
+                shippingMethod: selectedShipping.method,
+                shippingFee: selectedShipping.fee,
+                deliveryAddress: deliveryAddress,
+                gpsLocation: gpsCoords || "",
+                paymentBank: selectedBank,
+                subtotal: subtotal,
+                totalAmount: subtotal + selectedShipping.fee,
+                receiptImage: receiptBase64,
+                status: "បានភ្ជាប់វិក្កយបត្រ"
+            };
+
+            try {
+                const updatedStocks = {};
+                await runTransaction(db, async (transaction) => {
+                    const productDocs = [];
+                    for (const item of checkoutItems) {
+                        const prodRef = doc(db, "products", item.id);
+                        const snap = await transaction.get(prodRef);
+                        if (!snap.exists()) {
+                            throw new Error(`មិនមានទំនិញ "${item.name}" ក្នុងប្រព័ន្ធទេ!`);
+                        }
+                        const currentStock = Number(snap.data().stock ?? 0);
+                        const qtyToBuy = Number(item.qty || 0);
+                        if (currentStock < qtyToBuy) {
+                            throw new Error(`ទំនិញ "${item.name}" មានស្តុកត្រឹមតែ ${currentStock} ប៉ុណ្ណោះ!`);
+                        }
+                        productDocs.push({ prodRef, id: item.id, newStock: currentStock - qtyToBuy });
+                    }
+
+                    for (const pDoc of productDocs) {
+                        transaction.update(pDoc.prodRef, { stock: pDoc.newStock });
+                        updatedStocks[pDoc.id] = pDoc.newStock;
+                    }
+                });
+
+                allProducts = allProducts.map(p =>
+                    updatedStocks[p.id] !== undefined ? { ...p, stock: updatedStocks[p.id] } : p
+                );
+                renderProducts();
+
+                await addDoc(collection(db, "orders"), {
+                    ...orderPayload,
+                    receiptImage: "Uploaded to Telegram",
+                    createdAt: serverTimestamp()
+                });
+
+                if (CONFIG.googleScriptUrl && CONFIG.googleScriptUrl.startsWith("http")) {
+                    await fetch(CONFIG.googleScriptUrl, {
+                        method: "POST",
+                        mode: "no-cors",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(orderPayload)
+                    });
+                }
+
+                saveTodayOrder(orderPayload);
+
+                if (isCartMode) {
+                    cart = [];
+                    updateCartBadges();
+                }
+                resetAndClose();
+                openTodayOrdersModal(orderPayload.orderId);
+            } catch (err) {
+                console.error(err);
+                alert(err.message || "មានបញ្ហាក្នុងការបញ្ជូនទិន្នន័យ សូមព្យាយាមម្តងទៀត!");
+                btn.textContent = "បញ្ជាទិញ (វិក្កយបត្រនឹងផ្ញើទៅ Telegram)";
+                checkReadyToSubmit();
+            }
+        };
+
+        function resetAndClose() {
+            receiptBase64 = '';
+            gpsCoords = '';
+            selectedBank = '';
+            selectedShipping = { method: '', fee: 0 };
+            checkoutItems = [];
+            document.querySelectorAll('.ship-btn').forEach(b => {
+                b.className = 'ship-btn border border-slate-300 bg-white rounded-xl p-2.5 text-center transition flex flex-col items-center gap-1';
+            });
+            document.querySelectorAll('.bank-btn').forEach(b => {
+                b.className = 'bank-btn border border-slate-300 bg-white rounded-xl p-2.5 text-center text-sm md:text-base font-bold transition flex items-center justify-center gap-1.5';
+            });
+            document.getElementById('grabFields').classList.add('hidden');
+            document.getElementById('provinceFields').classList.add('hidden');
+            document.getElementById('custName').value = '';
+            document.getElementById('custPhone').value = '';
+            document.getElementById('grabAddress').value = '';
+            document.getElementById('provinceInput').value = '';
+            document.getElementById('branchInput').value = '';
+            document.getElementById('gpsBtnText').textContent = 'Share Location';
+            document.getElementById('gpsMapFrame').src = '';
+            document.getElementById('mapPreviewBox').classList.add('hidden');
+            document.getElementById('qrDisplayBox').classList.add('hidden');
+            document.getElementById('receiptFileInput').value = '';
+            document.getElementById('receiptLabel').textContent = 'សូម upload រូបភាពវិក្កយបត្រ!';
+            const btn = document.getElementById('submitOrderBtn');
+            btn.disabled = true;
+            btn.textContent = "បញ្ជាទិញ (វិក្កយបត្រនឹងផ្ញើទៅ Telegram)";
+            closeCheckoutModal();
+        }
+
+        updateTodayBadges();
+        loadData();
+    </script>
+</body>
+</html>
