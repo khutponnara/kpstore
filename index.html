@@ -151,7 +151,7 @@
 
                 <div id="emptyState" class="hidden text-center py-16 text-slate-400 text-xs md:text-sm">
                     <i class="fa-solid fa-box-open text-3xl mb-2 text-slate-300"></i>
-                    <p>មិនមានទំនិញក្នុងប្រភេទនេះទេ</p>
+                    <p>មិនមានទំនិញប្រភេទនេះទេ</p>
                 </div>
             </div>
         </main>
@@ -267,16 +267,10 @@
                             </button>
                         </div>
 
-                        <div id="qrDisplayBox" class="hidden p-3.5 bg-white rounded-xl text-center space-y-2.5 border border-slate-200">
+                        <div id="qrDisplayBox" class="hidden p-3.5 bg-white rounded-xl text-center space-y-2 border border-slate-200">
                             <p class="text-sm md:text-base font-bold text-slate-900" id="qrBankTitle">ស្កេនទូទាត់</p>
-                            <img id="qrCodeImage" src="" alt="QR Code" onerror="this.alt='រកមិនឃើញរូបភាព QR .jpg ក្នុង Folder';" class="w-full max-w-xs h-auto max-h-60 mx-auto object-contain bg-slate-50 p-2 rounded-xl border border-slate-200 shadow-2xs">
-                            <div class="flex items-center justify-center gap-2 pt-1">
-                                <button type="button" id="saveQrBtn" onclick="saveCurrentQr()" class="px-3.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-800 text-xs md:text-sm font-bold transition flex items-center gap-1.5">
-                                    <i class="fa-solid fa-download"></i> <span id="saveQrBtnText">Save QR</span>
-                                </button>
-                                <button type="button" onclick="zoomCurrentQr()" class="px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs md:text-sm font-bold transition flex items-center gap-1.5">
-                                    <i class="fa-solid fa-magnifying-glass-plus"></i> <span>Zoom</span>
-                                </button>
+                            <div onclick="openQrScreenshotModal()" class="relative max-w-xs mx-auto cursor-zoom-in rounded-xl overflow-hidden border border-slate-200 bg-slate-50 p-2 shadow-2xs" title="ចុចដើម្បីពង្រីក Screenshot">
+                                <img id="qrCodeImage" src="" alt="QR Code" onerror="this.alt='រកមិនឃើញរូបភាព QR .jpg ក្នុង Folder';" class="w-full h-auto max-h-60 mx-auto object-contain protected-img" draggable="false">
                             </div>
                         </div>
 
@@ -314,6 +308,28 @@
                 </div>
 
             </div>
+        </div>
+    </div>
+
+    <!-- QR Fullscreen Screenshot Modal -->
+    <div id="qrScreenshotModal" class="fixed inset-0 z-50 hidden bg-slate-950/95 flex flex-col items-center justify-between p-4" onclick="closeQrScreenshotModal()">
+        <div class="w-full max-w-md flex items-center justify-between text-white pt-1" onclick="event.stopPropagation()">
+            <div id="qrModalTitle" class="font-bold text-base md:text-lg">QR Code ទូទាត់ប្រាក់</div>
+            <button type="button" onclick="closeQrScreenshotModal()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-base">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="w-full max-w-md flex-1 flex items-center justify-center my-3" onclick="event.stopPropagation()">
+            <div class="w-full bg-white rounded-2xl p-4 shadow-2xl flex items-center justify-center">
+                <img id="qrScreenshotImg" src="" alt="QR Code" class="w-full max-h-[72vh] object-contain protected-img" draggable="false">
+            </div>
+        </div>
+
+        <div class="w-full max-w-md pb-1" onclick="event.stopPropagation()">
+            <button type="button" onclick="closeQrScreenshotModal()" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm md:text-base transition">
+                បិទ ហើយបន្តបញ្ជាទិញ
+            </button>
         </div>
     </div>
 
@@ -443,13 +459,6 @@
         let receiptBase64 = '';
         let isCartMode = false;
         let copyBtnResetTimer = null;
-
-        // កត់ត្រាទិន្នន័យដឹកជញ្ជូនដាច់ដោយឡែកតាមសេវា ដើម្បីកុំឱ្យលោតច្រឡំរវាង VET និង J&T
-        const shippingDrafts = {
-            Grab: { address: '' },
-            'VET(វីរៈប៊ុនថាំ)': { province: '', branch: '' },
-            'J&T': { province: '', branch: '' }
-        };
 
         function getTodayKey() {
             const now = new Date();
@@ -976,31 +985,22 @@
             });
         }
 
-        function saveCurrentShippingDraft() {
-            const current = selectedShipping.method;
-            if (!current || !shippingDrafts[current]) return;
-            if (current === 'Grab') {
-                shippingDrafts[current].address = document.getElementById('grabAddress').value || '';
-            } else {
-                shippingDrafts[current].province = document.getElementById('provinceInput').value || '';
-                shippingDrafts[current].branch = document.getElementById('branchInput').value || '';
-            }
-        }
-
-        function loadShippingDraft(method) {
-            const draft = shippingDrafts[method] || {};
-            if (method === 'Grab') {
-                document.getElementById('grabAddress').value = draft.address || '';
-            } else {
-                document.getElementById('provinceInput').value = draft.province || '';
-                document.getElementById('branchInput').value = draft.branch || '';
-            }
+        // សម្អាតទិន្នន័យដឹកជញ្ជូនទាំងអស់ឱ្យត្រឡប់ទៅដើមវិញ (ទទេ និងគ្មានពណ៌លឿង)
+        function resetAllShippingFields() {
+            gpsCoords = '';
+            document.getElementById('grabAddress').value = '';
+            document.getElementById('provinceInput').value = '';
+            document.getElementById('branchInput').value = '';
+            document.getElementById('gpsBtnText').textContent = 'Share Location';
+            document.getElementById('clearGpsBtn').classList.add('hidden');
+            document.getElementById('gpsMapFrame').src = '';
+            document.getElementById('gpsMapLink').href = '#';
+            document.getElementById('mapPreviewBox').classList.add('hidden');
             refreshAllInputHighlights();
         }
 
         window.handleInputChange = function(el) {
             syncInputHighlight(el);
-            saveCurrentShippingDraft();
             checkReadyToSubmit();
         };
 
@@ -1017,20 +1017,24 @@
         };
 
         window.selectShipping = function(method, fee) {
-            saveCurrentShippingDraft();
+            // រាល់ពេលប្តូរ ឬចុចជ្រើសរើសសេវាដឹកជញ្ជូនថ្មី ត្រូវលុបទិន្នន័យចាស់ទាំងអស់ឱ្យត្រឡប់មកដើមវិញ
+            resetAllShippingFields();
             selectedShipping = { method, fee };
+
             document.querySelectorAll('.ship-btn').forEach(b => {
                 b.className = `ship-btn border rounded-xl p-2.5 text-center transition flex flex-col items-center gap-1 ${b.dataset.ship === method ? 'border-blue-600 bg-blue-50' : 'border-slate-300 bg-white'}`;
             });
+
             const isGrab = method === 'Grab';
             document.getElementById('grabFields').classList.toggle('hidden', !isGrab);
             document.getElementById('provinceFields').classList.toggle('hidden', isGrab);
 
             if (!isGrab) {
                 document.getElementById('shippingServiceBadge').textContent = `សេវាដឹកជញ្ជូន៖ ${method}`;
+            } else {
+                document.getElementById('shippingServiceBadge').textContent = '';
             }
 
-            loadShippingDraft(method);
             updateCheckoutTotals();
             checkReadyToSubmit();
         };
@@ -1079,75 +1083,21 @@
             checkReadyToSubmit();
         };
 
-        function focusReceiptUploadStep() {
+        window.openQrScreenshotModal = function() {
+            const qrUrl = CONFIG.qrCodes[selectedBank] || document.getElementById('qrCodeImage').src;
+            if (!qrUrl) return;
+            document.getElementById('qrModalTitle').textContent = `QR Code ទូទាត់ប្រាក់ (${selectedBank || 'QR'})`;
+            document.getElementById('qrScreenshotImg').src = qrUrl;
+            document.getElementById('qrScreenshotModal').classList.remove('hidden');
+        };
+
+        window.closeQrScreenshotModal = function() {
+            document.getElementById('qrScreenshotModal').classList.add('hidden');
+            document.getElementById('qrScreenshotImg').src = '';
             const receiptSection = document.getElementById('receiptSection');
-            const dropzone = document.getElementById('receiptDropzone');
             if (receiptSection) {
                 receiptSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }
-            if (dropzone) {
-                dropzone.classList.add('ring-2', 'ring-amber-400', 'bg-amber-50/60');
-                setTimeout(() => {
-                    dropzone.classList.remove('ring-2', 'ring-amber-400', 'bg-amber-50/60');
-                }, 2200);
-            }
-        }
-
-        window.saveCurrentQr = async function() {
-            const qrUrl = CONFIG.qrCodes[selectedBank] || document.getElementById('qrCodeImage').src;
-            if (!qrUrl) return;
-
-            const fileName = `${(selectedBank || 'qr').toLowerCase()}_qr.jpg`;
-            const btnText = document.getElementById('saveQrBtnText');
-
-            try {
-                const response = await fetch(qrUrl, { cache: 'no-store' });
-                if (response.ok) {
-                    const blob = await response.blob();
-                    const blobUrl = URL.createObjectURL(blob);
-                    const link = document.createElement('a');
-                    link.href = blobUrl;
-                    link.download = fileName;
-                    document.body.appendChild(link);
-                    link.click();
-                    document.body.removeChild(link);
-                    setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
-                } else {
-                    const link = document.createElement('a');
-                    link.href = qrUrl;
-                    link.download = fileName;
-                    document.body.appendChild(link);
-                    link.click();
-                    document.body.removeChild(link);
-                }
-            } catch {
-                const link = document.createElement('a');
-                link.href = qrUrl;
-                link.download = fileName;
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-            }
-
-            if (btnText) {
-                const prev = btnText.textContent;
-                btnText.textContent = 'បាន Save រួច';
-                setTimeout(() => {
-                    btnText.textContent = prev || 'Save QR';
-                }, 2000);
-            }
-
-            // ផ្ទេរ/បង្ហាញផ្ទាំងបំពេញបន្ត (ផ្នែកភ្ជាប់វិក្កយបត្រ) ភ្លាមៗបន្ទាប់ពី Save QR
-            focusReceiptUploadStep();
-        };
-
-        window.zoomCurrentQr = function() {
-            const qrUrl = CONFIG.qrCodes[selectedBank] || document.getElementById('qrCodeImage').src;
-            if (!qrUrl) return;
-            document.getElementById('lightboxTitle').textContent = `QR Code ទូទាត់ប្រាក់ (${selectedBank || 'QR'})`;
-            document.getElementById('lightboxPrice').textContent = 'ចុច Save ឬថតអេក្រង់ដើម្បីស្កេន';
-            document.getElementById('lightboxImg').src = qrUrl;
-            document.getElementById('imageLightboxModal').classList.remove('hidden');
         };
 
         window.handleReceiptUpload = function(e) {
@@ -1305,15 +1255,9 @@
 
         function resetAndClose() {
             receiptBase64 = '';
-            gpsCoords = '';
             selectedBank = '';
             selectedShipping = { method: '', fee: 0 };
             checkoutItems = [];
-            shippingDrafts.Grab.address = '';
-            shippingDrafts['VET(វីរៈប៊ុនថាំ)'].province = '';
-            shippingDrafts['VET(វីរៈប៊ុនថាំ)'].branch = '';
-            shippingDrafts['J&T'].province = '';
-            shippingDrafts['J&T'].branch = '';
 
             document.querySelectorAll('.ship-btn').forEach(b => {
                 b.className = 'ship-btn border border-slate-300 bg-white rounded-xl p-2.5 text-center transition flex flex-col items-center gap-1';
@@ -1326,13 +1270,7 @@
             document.getElementById('shippingServiceBadge').textContent = '';
             document.getElementById('custName').value = '';
             document.getElementById('custPhone').value = '';
-            document.getElementById('grabAddress').value = '';
-            document.getElementById('provinceInput').value = '';
-            document.getElementById('branchInput').value = '';
-            document.getElementById('gpsBtnText').textContent = 'Share Location';
-            document.getElementById('clearGpsBtn').classList.add('hidden');
-            document.getElementById('gpsMapFrame').src = '';
-            document.getElementById('mapPreviewBox').classList.add('hidden');
+            resetAllShippingFields();
             document.getElementById('qrDisplayBox').classList.add('hidden');
             document.getElementById('receiptFileInput').value = '';
             document.getElementById('receiptLabel').textContent = 'សូម upload រូបភាពវិក្កយបត្រ!';
