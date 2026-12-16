@@ -206,8 +206,8 @@
                     <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2.5">
                         <div class="text-base md:text-lg font-bold text-slate-900">១. ព័ត៌មានអតិថិជន <span class="text-rose-600">*</span></div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-                            <input type="text" id="custName" oninput="handleInputChange(this)" placeholder="ឈ្មោះអតិថិជន" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 text-sm md:text-base font-bold text-slate-900 placeholder:font-semibold placeholder:text-slate-500 rounded-xl focus:border-blue-600 focus:outline-none transition">
-                            <input type="tel" id="custPhone" oninput="handleInputChange(this)" placeholder="លេខទូរសព្ទ" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 text-sm md:text-base font-bold text-slate-900 placeholder:font-semibold placeholder:text-slate-500 rounded-xl focus:border-blue-600 focus:outline-none transition">
+                            <input type="text" id="custName" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" oninput="handleInputChange(this)" placeholder="ឈ្មោះអតិថិជន" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 text-sm md:text-base font-bold text-slate-900 placeholder:font-semibold placeholder:text-slate-500 rounded-xl focus:border-blue-600 focus:outline-none transition">
+                            <input type="tel" id="custPhone" autocomplete="off" autocorrect="off" spellcheck="false" oninput="handleInputChange(this)" placeholder="លេខទូរសព្ទ" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 text-sm md:text-base font-bold text-slate-900 placeholder:font-semibold placeholder:text-slate-500 rounded-xl focus:border-blue-600 focus:outline-none transition">
                         </div>
                     </div>
 
@@ -233,7 +233,7 @@
                         </div>
 
                         <div id="grabFields" class="hidden space-y-2 pt-2 border-t border-slate-200">
-                            <textarea id="grabAddress" rows="2" oninput="handleInputChange(this)" placeholder="បញ្ចូលអាសយដ្ឋាន" class="w-full p-2.5 bg-white border border-slate-300 text-sm md:text-base font-bold text-slate-900 placeholder:font-semibold placeholder:text-slate-500 rounded-xl focus:border-blue-600 focus:outline-none transition"></textarea>
+                            <textarea id="grabAddress" rows="2" autocomplete="off" autocorrect="off" spellcheck="false" oninput="handleInputChange(this)" placeholder="បញ្ចូលអាសយដ្ឋាន" class="w-full p-2.5 bg-white border border-slate-300 text-sm md:text-base font-bold text-slate-900 placeholder:font-semibold placeholder:text-slate-500 rounded-xl focus:border-blue-600 focus:outline-none transition"></textarea>
                             <div class="flex items-center gap-2">
                                 <button type="button" onclick="shareLocation()" id="gpsBtn" class="flex-1 py-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold rounded-xl text-xs md:text-sm transition">
                                     <i class="fa-solid fa-location-crosshairs"></i> <span id="gpsBtnText">Share Location</span>
@@ -250,8 +250,8 @@
 
                         <div id="provinceFields" class="hidden space-y-2 pt-2 border-t border-slate-200">
                             <div id="shippingServiceBadge" class="text-xs font-bold text-blue-800 bg-blue-50 px-3 py-1.5 rounded-lg inline-block"></div>
-                            <input type="text" id="provinceInput" oninput="handleInputChange(this)" placeholder="បញ្ចូលខេត្ត/ក្រុង" class="w-full p-2.5 bg-white border border-slate-300 text-sm md:text-base font-bold text-slate-900 placeholder:font-semibold placeholder:text-slate-500 rounded-xl focus:border-blue-600 focus:outline-none transition">
-                            <input type="text" id="branchInput" oninput="handleInputChange(this)" placeholder="បញ្ចូលឈ្មោះសាខា" class="w-full p-2.5 bg-white border border-slate-300 text-sm md:text-base font-bold text-slate-900 placeholder:font-semibold placeholder:text-slate-500 rounded-xl focus:border-blue-600 focus:outline-none transition">
+                            <input type="text" id="provinceInput" autocomplete="off" autocorrect="off" spellcheck="false" oninput="handleInputChange(this)" placeholder="បញ្ចូលខេត្ត/ក្រុង" class="w-full p-2.5 bg-white border border-slate-300 text-sm md:text-base font-bold text-slate-900 placeholder:font-semibold placeholder:text-slate-500 rounded-xl focus:border-blue-600 focus:outline-none transition">
+                            <input type="text" id="branchInput" autocomplete="off" autocorrect="off" spellcheck="false" oninput="handleInputChange(this)" placeholder="បញ្ចូលឈ្មោះសាខា" class="w-full p-2.5 bg-white border border-slate-300 text-sm md:text-base font-bold text-slate-900 placeholder:font-semibold placeholder:text-slate-500 rounded-xl focus:border-blue-600 focus:outline-none transition">
                         </div>
                     </div>
 
@@ -276,10 +276,30 @@
 
                         <div id="receiptSection" class="pt-2 border-t border-slate-200 rounded-xl transition">
                             <label class="block text-base md:text-lg font-bold text-slate-900 mb-1.5">៤. ភ្ជាប់វិក្កយបត្របង់ប្រាក់ <span class="text-rose-600">*</span></label>
-                            <label for="receiptFileInput" id="receiptDropzone" class="flex flex-col items-center justify-center p-3.5 border-2 border-dashed border-blue-400 rounded-xl bg-white hover:bg-blue-50/50 cursor-pointer transition">
-                                <i class="fa-solid fa-cloud-arrow-up text-xl text-blue-600"></i>
-                                <span class="text-sm md:text-base text-slate-800 font-bold mt-1 text-center" id="receiptLabel">សូម upload រូបភាពវិក្កយបត្រ!</span>
-                            </label>
+                            <div id="receiptDropzone" class="border-2 border-dashed border-blue-400 rounded-xl bg-white transition overflow-hidden">
+                                <label for="receiptFileInput" id="receiptUploadPrompt" class="flex flex-col items-center justify-center p-3.5 hover:bg-blue-50/50 cursor-pointer transition">
+                                    <i class="fa-solid fa-cloud-arrow-up text-xl text-blue-600"></i>
+                                    <span class="text-sm md:text-base text-slate-800 font-bold mt-1 text-center" id="receiptLabel">សូម upload រូបភាពវិក្កយបត្រ!</span>
+                                </label>
+
+                                <div id="receiptPreviewBox" class="hidden p-3 bg-amber-50/70">
+                                    <div class="flex items-center justify-between gap-3">
+                                        <div class="flex items-center gap-3 min-w-0">
+                                            <img id="receiptThumbnailImg" src="" alt="រូបភាពវិក្កយបត្រ" class="w-16 h-16 rounded-xl object-cover border border-amber-300 bg-white flex-none shadow-2xs">
+                                            <div class="min-w-0">
+                                                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+                                                    <i class="fa-solid fa-circle-check"></i>
+                                                    <span>រួចរាល់</span>
+                                                </div>
+                                                <div id="receiptFileName" class="text-xs md:text-sm font-bold text-slate-800 truncate mt-1"></div>
+                                            </div>
+                                        </div>
+                                        <button type="button" onclick="clearReceiptUpload()" aria-label="លុបរូបភាពវិក្កយបត្រ" title="លុប និងផ្លាស់ប្តូររូបភាព" class="w-8 h-8 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold flex items-center justify-center flex-none transition">
+                                            <i class="fa-solid fa-xmark text-sm"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
                             <input type="file" id="receiptFileInput" accept="image/*" onchange="handleReceiptUpload(event)" class="hidden">
                         </div>
                     </div>
@@ -999,6 +1019,47 @@
             refreshAllInputHighlights();
         }
 
+        function resetReceiptState() {
+            receiptBase64 = '';
+            const fileInput = document.getElementById('receiptFileInput');
+            if (fileInput) fileInput.value = '';
+            document.getElementById('receiptLabel').textContent = 'សូម upload រូបភាពវិក្កយបត្រ!';
+            document.getElementById('receiptFileName').textContent = '';
+            document.getElementById('receiptThumbnailImg').src = '';
+            document.getElementById('receiptPreviewBox').classList.add('hidden');
+            document.getElementById('receiptUploadPrompt').classList.remove('hidden');
+            const dropzone = document.getElementById('receiptDropzone');
+            if (dropzone) dropzone.classList.remove('filled-input');
+            checkReadyToSubmit();
+        }
+
+        function resetCheckoutFormState() {
+            receiptBase64 = '';
+            selectedBank = '';
+            selectedShipping = { method: '', fee: 0 };
+            checkoutItems = [];
+
+            document.querySelectorAll('.ship-btn').forEach(b => {
+                b.className = 'ship-btn border border-slate-300 bg-white rounded-xl p-2.5 text-center transition flex flex-col items-center gap-1';
+            });
+            document.querySelectorAll('.bank-btn').forEach(b => {
+                b.className = 'bank-btn border border-slate-300 bg-white rounded-xl p-2.5 text-center text-sm md:text-base font-bold transition flex items-center justify-center gap-1.5';
+            });
+            document.getElementById('grabFields').classList.add('hidden');
+            document.getElementById('provinceFields').classList.add('hidden');
+            document.getElementById('shippingServiceBadge').textContent = '';
+            document.getElementById('custName').value = '';
+            document.getElementById('custPhone').value = '';
+            resetAllShippingFields();
+            document.getElementById('qrDisplayBox').classList.add('hidden');
+            document.getElementById('qrCodeImage').src = '';
+            resetReceiptState();
+
+            const btn = document.getElementById('submitOrderBtn');
+            btn.disabled = true;
+            btn.textContent = "បញ្ជាទិញ (វិក្កយបត្រនឹងផ្ញើទៅ Telegram)";
+        }
+
         window.handleInputChange = function(el) {
             syncInputHighlight(el);
             checkReadyToSubmit();
@@ -1013,6 +1074,7 @@
         }
 
         window.closeCheckoutModal = function() {
+            resetCheckoutFormState();
             document.getElementById('checkoutModal').classList.add('hidden');
         };
 
@@ -1100,20 +1162,24 @@
             }
         };
 
+        window.clearReceiptUpload = function() {
+            resetReceiptState();
+        };
+
         window.handleReceiptUpload = function(e) {
             const file = e.target.files[0];
-            const dropzone = document.getElementById('receiptDropzone');
             if (!file) {
-                receiptBase64 = '';
-                document.getElementById('receiptLabel').textContent = 'សូម upload រូបភាពវិក្កយបត្រ!';
-                if (dropzone) dropzone.classList.remove('filled-input');
-                checkReadyToSubmit();
+                resetReceiptState();
                 return;
             }
             const reader = new FileReader();
             reader.onload = function(evt) {
                 receiptBase64 = evt.target.result;
-                document.getElementById('receiptLabel').textContent = 'រួចរាល់៖ ' + file.name;
+                document.getElementById('receiptThumbnailImg').src = receiptBase64;
+                document.getElementById('receiptFileName').textContent = file.name;
+                document.getElementById('receiptUploadPrompt').classList.add('hidden');
+                document.getElementById('receiptPreviewBox').classList.remove('hidden');
+                const dropzone = document.getElementById('receiptDropzone');
                 if (dropzone) dropzone.classList.add('filled-input');
                 checkReadyToSubmit();
             };
@@ -1254,35 +1320,8 @@
         };
 
         function resetAndClose() {
-            receiptBase64 = '';
-            selectedBank = '';
-            selectedShipping = { method: '', fee: 0 };
-            checkoutItems = [];
-
-            document.querySelectorAll('.ship-btn').forEach(b => {
-                b.className = 'ship-btn border border-slate-300 bg-white rounded-xl p-2.5 text-center transition flex flex-col items-center gap-1';
-            });
-            document.querySelectorAll('.bank-btn').forEach(b => {
-                b.className = 'bank-btn border border-slate-300 bg-white rounded-xl p-2.5 text-center text-sm md:text-base font-bold transition flex items-center justify-center gap-1.5';
-            });
-            document.getElementById('grabFields').classList.add('hidden');
-            document.getElementById('provinceFields').classList.add('hidden');
-            document.getElementById('shippingServiceBadge').textContent = '';
-            document.getElementById('custName').value = '';
-            document.getElementById('custPhone').value = '';
-            resetAllShippingFields();
-            document.getElementById('qrDisplayBox').classList.add('hidden');
-            document.getElementById('receiptFileInput').value = '';
-            document.getElementById('receiptLabel').textContent = 'សូម upload រូបភាពវិក្កយបត្រ!';
-            const dropzone = document.getElementById('receiptDropzone');
-            if (dropzone) dropzone.classList.remove('filled-input');
-
-            refreshAllInputHighlights();
-
-            const btn = document.getElementById('submitOrderBtn');
-            btn.disabled = true;
-            btn.textContent = "បញ្ជាទិញ (វិក្កយបត្រនឹងផ្ញើទៅ Telegram)";
-            closeCheckoutModal();
+            resetCheckoutFormState();
+            document.getElementById('checkoutModal').classList.add('hidden');
         }
 
         updateTodayBadges();
