@@ -56,6 +56,12 @@
             -webkit-touch-callout: none;
             pointer-events: none;
         }
+        .hold-zoom-target {
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+            touch-action: none;
+        }
         .modal-body-scroll::-webkit-scrollbar {
             width: 6px;
         }
@@ -285,13 +291,14 @@
                                 <div id="receiptPreviewBox" class="hidden p-3 bg-amber-50/70">
                                     <div class="flex items-center justify-between gap-3">
                                         <div class="flex items-center gap-3 min-w-0">
-                                            <img id="receiptThumbnailImg" src="" alt="រូបភាពវិក្កយបត្រ" class="w-16 h-16 rounded-xl object-cover border border-amber-300 bg-white flex-none shadow-2xs">
+                                            <img id="receiptThumbnailImg" src="" alt="រូបភាពវិក្កយបត្រ" title="សង្កត់លើរូបដើម្បីពង្រីកមើល" class="w-16 h-16 rounded-xl object-cover border border-amber-400 bg-white flex-none shadow-2xs cursor-zoom-in hold-zoom-target" draggable="false">
                                             <div class="min-w-0">
                                                 <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
                                                     <i class="fa-solid fa-circle-check"></i>
                                                     <span>រួចរាល់</span>
                                                 </div>
                                                 <div id="receiptFileName" class="text-xs md:text-sm font-bold text-slate-800 truncate mt-1"></div>
+                                                <div class="text-[11px] text-slate-500 font-medium mt-0.5">សង្កត់លើរូបដើម្បីពង្រីកមើលវិក្កយបត្រ</div>
                                             </div>
                                         </div>
                                         <button type="button" onclick="clearReceiptUpload()" aria-label="លុបរូបភាពវិក្កយបត្រ" title="លុប និងផ្លាស់ប្តូររូបភាព" class="w-8 h-8 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold flex items-center justify-center flex-none transition">
@@ -327,6 +334,19 @@
                     </button>
                 </div>
 
+            </div>
+        </div>
+    </div>
+
+    <!-- Receipt Hold-to-Zoom Moderate Preview (Auto-closes when released) -->
+    <div id="receiptHoldZoomModal" class="fixed inset-0 z-[60] hidden bg-slate-950/65 backdrop-blur-[2px] flex items-center justify-center p-4 pointer-events-none">
+        <div class="w-full max-w-sm bg-white rounded-2xl border-2 border-blue-600 shadow-2xl overflow-hidden">
+            <div class="px-3.5 py-2.5 bg-blue-600 text-white flex items-center justify-between">
+                <span class="font-bold text-xs md:text-sm truncate">ផ្ទៀងផ្ទាត់វិក្កយបត្រ</span>
+                <span class="text-[11px] text-amber-200 font-semibold">លែងដៃដើម្បីបិទ</span>
+            </div>
+            <div class="p-3 bg-slate-50 flex items-center justify-center">
+                <img id="receiptHoldZoomImg" src="" alt="វិក្កយបត្រពង្រីកល្មម" class="w-full max-h-[55vh] object-contain rounded-xl bg-white border border-slate-200 protected-img" draggable="false">
             </div>
         </div>
     </div>
@@ -1019,7 +1039,24 @@
             refreshAllInputHighlights();
         }
 
+        function hideReceiptHoldZoom() {
+            const modal = document.getElementById('receiptHoldZoomModal');
+            const img = document.getElementById('receiptHoldZoomImg');
+            if (modal) modal.classList.add('hidden');
+            if (img) img.src = '';
+        }
+
+        function showReceiptHoldZoom() {
+            if (!receiptBase64) return;
+            const modal = document.getElementById('receiptHoldZoomModal');
+            const img = document.getElementById('receiptHoldZoomImg');
+            if (!modal || !img) return;
+            img.src = receiptBase64;
+            modal.classList.remove('hidden');
+        }
+
         function resetReceiptState() {
+            hideReceiptHoldZoom();
             receiptBase64 = '';
             const fileInput = document.getElementById('receiptFileInput');
             if (fileInput) fileInput.value = '';
@@ -1185,6 +1222,35 @@
             };
             reader.readAsDataURL(file);
         };
+
+        // Press & Hold to view receipt moderately zoomed, release to return to normal thumbnail
+        (function setupReceiptHoldZoom() {
+            const thumb = document.getElementById('receiptThumbnailImg');
+            if (!thumb) return;
+
+            const onPressStart = (e) => {
+                if (!receiptBase64) return;
+                if (e.cancelable) e.preventDefault();
+                e.stopPropagation();
+                showReceiptHoldZoom();
+            };
+
+            const onPressEnd = () => {
+                hideReceiptHoldZoom();
+            };
+
+            thumb.addEventListener('pointerdown', onPressStart, { passive: false });
+            thumb.addEventListener('touchstart', onPressStart, { passive: false });
+            thumb.addEventListener('mousedown', onPressStart);
+
+            window.addEventListener('pointerup', onPressEnd);
+            window.addEventListener('pointercancel', onPressEnd);
+            window.addEventListener('touchend', onPressEnd);
+            window.addEventListener('touchcancel', onPressEnd);
+            window.addEventListener('mouseup', onPressEnd);
+            window.addEventListener('blur', onPressEnd);
+            thumb.addEventListener('pointerleave', onPressEnd);
+        })();
 
         // ពិនិត្យលក្ខខណ្ឌទាំងអស់ក្នុងពេលជាក់ស្តែង (Real-time Validation)
         window.checkReadyToSubmit = function() {
